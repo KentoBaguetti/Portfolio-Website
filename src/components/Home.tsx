@@ -43,7 +43,8 @@ export default function Home() {
                     <div className="mt-3 max-w-2xl leading-relaxed">
                         I am an incoming SWE intern at Databricks
                         and previously interned at Apple and Microsoft as well as various other
-                        startups, in fintech and automation.
+                        startups, in fintech and automation. Open to summer 2027
+                        internships! Feel free to reach out!
                     </div>
                     <div className="mt-3 max-w-2xl leading-relaxed">
                         Outside work, I enjoy reading about building systems and
