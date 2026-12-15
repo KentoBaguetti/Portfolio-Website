@@ -1,49 +1,148 @@
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 :root {
-    font-family: 'Inter', sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
+    --paper: #faf9f4;
+    --ink: #1c2535;
+    --body: #3b4658;
+    --muted: #5c687c;
+    --accent: #183e75;
+    --line: #d8dce3;
+    --wash: #e9eef6;
+    font: 16px/1.6 system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    --page-bg: #f8f5ee;
-    --page-text: #000000;
+    scroll-behavior: smooth;
+    scroll-padding-top: 28px;
 }
-
-html,
-body,
-#root {
-    overflow-x: hidden;
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #141c2a;
+    --ink: #f1f4fa;
+    --body: #d2dae8;
+    --muted: #a9b6cd;
+    --accent: #95baf0;
+    --line: #34435a;
+    --wash: #202c41;
 }
-
-body {
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    overflow-x: hidden; /* Prevent horizontal scrolling */
-    background: var(--page-bg);
-    color: var(--page-text);
-    transition:
-        background-color 0.25s ease,
-        color 0.25s ease;
+::selection { background: #cfdef4; color: #102847; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a, button, summary { cursor: pointer; }
+a, button { transition: color .16s, background .16s; }
+a:hover, button:hover, summary:hover strong { color: var(--accent); }
+svg { flex-shrink: 0; }
+strong, h3 { font-weight: 600; color: var(--ink); }
+p { color: var(--body); }
+.page { width: min(710px, 100% - 48px); margin: auto; }
+.masthead, nav, footer, .contacts {
+    display: flex;
+    align-items: center;
 }
-
-html[data-theme='light'] {
-    --page-bg: #f5f5f7;
-    --page-text: #0a0a0a;
+footer { justify-content: space-between; }
+.masthead { justify-content: flex-end; padding-top: 32px; }
+nav { gap: 26px; font-size: .92rem; color: var(--body); font-weight: 500; }
+nav a { padding-block: 10px; }
+nav a:hover, .project h3 a, footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
+.project h3 a { text-decoration-thickness: 1px; }
+.icon-button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-size: 18px; }
+.icon-button:hover { background: var(--wash); }
+.theme { margin-left: -8px; }
+.intro { margin: 74px 0 0; }
+h1, h2 { font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+h1 { font-size: clamp(1.5rem, 7.5vw, 2.5rem); margin-bottom: 18px; text-wrap: balance; }
+.intro p { font-size: 1.1rem; line-height: 1.65; max-width: 62ch; text-wrap: pretty; }
+.intro p + p { margin-top: 14px; }
+.intro .availability { margin-top: 24px; color: var(--accent); font-weight: 550; font-size: .97rem; }
+.contacts { gap: 8px; margin: 14px 0 0 -6px; }
+.contacts a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 32px;
+    border-radius: 8px;
+}
+.contacts a:focus-visible { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+    .contacts svg { transition: transform .2s cubic-bezier(.2, .9, .35, 1.5); }
+    .contacts a:is(:hover, :focus-visible) svg { transform: translateY(-3px) scale(1.16); }
+}
+.block-section { margin-top: 66px; }
+h2 { font-size: 1.5rem; margin-bottom: 24px; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.project { max-width: 62ch; }
+.project + .project { margin-top: 26px; }
+.project h3 { font-size: 1.16rem; letter-spacing: -.02em; }
+.project p { margin: 6px 0; text-wrap: pretty; }
+.job-detail span, .tech-stack, footer { font-size: .875rem; color: var(--muted); }
+#experience { --logo-size: 44px; --gutter: 18px; --row-gap: 27px; }
+.job { position: relative; }
+.job:not(:last-child) { padding-bottom: var(--row-gap); }
+.job:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--logo-size) / 2 - 1px);
+    top: var(--logo-size);
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+}
+.job summary {
+    display: grid;
+    grid-template-columns: var(--logo-size) 1fr 20px;
+    gap: var(--gutter);
+    align-items: center;
+    min-height: var(--logo-size);
+}
+.logo {
+    align-self: start;
+    background: #fff;
+    border: 1px solid #17294216;
+    height: var(--logo-size);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.logo img { width: 26px; }
+.logo img[src$=".webp"] { width: 100%; height: 100%; object-fit: cover; }
+.logo svg { font-size: 28px; color: #151515; }
+.position { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
+.position strong { font-size: 1.07rem; letter-spacing: -.02em; }
+.position span { color: var(--muted); font-size: .9rem; }
+.expand { color: var(--muted); transition: transform .2s; font-size: 18px; }
+details[open] .expand { transform: rotate(45deg) scale(.7); }
+.job-detail { margin: 4px 30px 2px calc(var(--logo-size) + var(--gutter)); max-width: 60ch; }
+.job-detail p { margin-top: 6px; }
+footer { margin-top: 76px; border-top: 1px solid var(--line); padding: 26px 0 44px; }
 
-/* Custom utility class for hiding scrollbars */
-@layer utilities {
-    .scrollbar-hide {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
-    }
-
-    .scrollbar-hide::-webkit-scrollbar {
-        display: none; /* Chrome, Safari and Opera */
-    }
+@media (max-width: 560px) {
+    .masthead { padding-top: 16px; }
+    nav { gap: 18px; font-size: .87rem; }
+    .intro { margin-top: 48px; }
+    h1 { margin-bottom: 16px; }
+    .intro p { font-size: 1rem; }
+    .intro .availability { font-size: .91rem; }
+    .block-section { margin-top: 50px; }
+    h2 { font-size: 1.35rem; margin-bottom: 18px; }
+    #experience { --logo-size: 42px; --gutter: 14px; --row-gap: 21px; }
+    .position { display: grid; line-height: 1.35; gap: 2px; }
+    .position strong { font-size: 1rem; }
+    .position span { font-size: .83rem; }
+    .job-detail { margin-right: 0; margin-top: 10px; font-size: .94rem; }
+    .job-detail span { display: block; }
+    footer { font-size: .8rem; margin-top: 52px; }
+}
+@media (max-width: 370px) {
+    .page { width: calc(100% - 32px); }
+    nav { gap: 12px; }
+    .intro .availability { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root { scroll-behavior: auto; }
+    * { transition: none !important; }
 }

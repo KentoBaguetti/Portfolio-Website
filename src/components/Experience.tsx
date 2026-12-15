@@ -1,101 +1,68 @@
-interface ExperienceData {
-    id: string;
-    role: string;
-    company: string;
-    technologies: string[];
-    dateRange?: string;
-    location?: string;
-}
+import { FaApple } from 'react-icons/fa';
+import { LuPlus } from 'react-icons/lu';
 
-const experiences: ExperienceData[] = [
+const jobs = [
     {
-        id: 'databricks',
-        role: 'Software Engineering Intern',
-        company: 'Databricks',
-        technologies: [],
-        dateRange: 'Winter 2027',
-        location: 'Mountain View, CA',
+        company: 'Databricks', logo: 'databricks.svg', dates: 'Winter 2027',
+        role: 'Incoming Software Engineering Intern', location: 'Mountain View, CA',
+        detail: 'Incoming Winter 2027 SWE Intern on the Network Platform team.',
+        techStack: ['Scala'],
     },
     {
-        id: 'apple',
+        company: 'Apple', dates: 'May – Sep 2026', location: 'Vancouver, BC',
         role: 'Software Engineering Intern',
-        company: 'Apple',
-        technologies: ['Swift'],
-        dateRange: 'May 2026 - September 2026',
-        location: 'Vancouver, British Columbia',
+        detail: 'Built developer tools on the SWE Workflow Reliability team.',
+        techStack: ['Swift', 'Snowflake'],
     },
     {
-        id: 'microsoft',
+        company: 'Microsoft', logo: 'microsoft.svg', dates: 'Jan – Apr 2026', location: 'Vancouver, BC',
         role: 'Software Engineering Intern',
-        company: 'Microsoft',
-        technologies: ['C++', 'Unreal Engine', 'C#', '.NET'],
-        dateRange: 'January 2026 - April 2026',
-        location: 'Vancouver, British Columbia',
+        detail: 'XGTG team at The Coalition.',
+        techStack: ['C++', 'Unreal Engine', 'C#', '.NET'],
     },
     {
-        id: 'wello',
+        company: 'Wello Wallet', logo: 'wello.webp', dates: 'Sep – Dec 2025', location: 'Vancouver, BC',
         role: 'Backend Engineering Intern',
-        company: 'Wello Wallet',
-        technologies: ['Go', 'Java', 'SpringBoot', 'Redis'],
-        dateRange: 'September 2025 - December 2025',
-        location: 'Vancouver, British Columbia',
+        detail: 'Worked on an OAuth 2.0 server and helped migrate legacy services.',
+        techStack: ['Go', 'Java', 'Spring Boot', 'Redis'],
     },
     {
-        id: 'cuhk',
+        company: 'CUHK Business School', logo: 'cuhk.webp', dates: 'Jun – Aug 2025', location: 'Vancouver, BC',
         role: 'Software Developer',
-        company: 'CUHK Business School',
-        technologies: ['TypeScript', 'React.js', 'Socket.IO', 'Express'],
-        dateRange: 'June 2025 - August 2025',
-        location: 'Vancouver, British Columbia',
+        detail: 'Built a multiplayer platform where economics students could explore game theory by playing against each other in real time.',
+        techStack: ['React', 'TypeScript', 'Socket.IO', 'Express'],
     },
     {
-        id: 'consign',
+        company: 'Consign AI', logo: 'consign.webp', dates: 'Feb 2024 – Mar 2025', location: 'Montréal, QC',
         role: 'Software Engineering Intern',
-        company: 'Consign AI',
-        technologies: ['JavaScript', 'Python', 'Puppeteer', 'MongoDB'],
-        dateRange: 'February 2024 - March 2025',
-        location: 'Montreal, Quebec',
+        detail: 'I wrote automation scripts, worked on translation tools, and built a dashboard for clients.',
+        techStack: ['JavaScript', 'Python', 'Puppeteer', 'MongoDB'],
     },
 ];
 
 export default function Experience() {
     return (
-        <div id="experience">
-            <div className="flex flex-col gap-8">
-                {experiences.map((exp) => (
-                    <div
-                        key={exp.id}
-                        className="w-full border-b pb-6 last:border-b-0"
-                    >
-                        <div className="flex justify-between gap-6">
-                            <div>
-                                <div className="text-lg">{exp.company}</div>
-                                <div>{exp.role}</div>
-
-                                {exp.technologies.length > 0 && (
-                                    <div className="mt-1 flex flex-wrap text-sm">
-                                        {exp.technologies.map((tech, index) => (
-                                            <span key={tech}>
-                                                {index > 0 && (
-                                                    <span className="mx-2">,</span>
-                                                )}
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-
-                            {(exp.dateRange || exp.location) && (
-                                <div className="shrink-0 text-right">
-                                    {exp.dateRange && <div>{exp.dateRange}</div>}
-                                    {exp.location && <div>{exp.location}</div>}
-                                </div>
-                            )}
-                        </div>
+        <section className="block-section" id="experience">
+            <h2>Where I’ve worked</h2>
+            {jobs.map(job => (
+                <details key={job.company} className="job">
+                    <summary>
+                        <span className="logo">
+                            {job.logo ? <img src={`/logos/${job.logo}`} alt="" /> : <FaApple aria-hidden />}
+                        </span>
+                        <span className="position">
+                            <strong>{job.company}</strong>
+                            <span>{job.dates}</span>
+                        </span>
+                        <LuPlus className="expand" aria-hidden />
+                    </summary>
+                    <div className="job-detail">
+                        <span>{job.role} · {job.location}</span>
+                        <p>{job.detail}</p>
+                        <p className="tech-stack">Tech stack: {job.techStack.join(', ') || 'TBD'}</p>
                     </div>
-                ))}
-            </div>
-        </div>
+                </details>
+            ))}
+        </section>
     );
 }

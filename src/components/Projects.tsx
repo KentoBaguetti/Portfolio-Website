@@ -1,55 +1,19 @@
-const projects = [
-    {
-        name: 'GO Web Crawler',
-        link: 'https://github.com/KentoBaguetti/Web-Crawler-GO',
-        description:
-            'Web Crawler that scrapes web pages for URLs based on keywords and in parallel with the worker pool pattern and breadth first search.',
-        technologies: ['Go', 'net/http', 'sync'],
-    },
-    {
-        name: 'Sonura',
-        link: 'https://github.com/marlotea/sonura',
-        description:
-            'Spotify Music Recommendation System + Playlist Generator. Allows users to swipe for songs like Tinder and generate playlists based on their preferences.',
-        technologies: ['Python', 'Spotipy', 'FastAPI', 'NextJS'],
-    },
-];
-
 export default function Projects() {
     return (
-        <div id="projects">
-            <div className="flex flex-col gap-8">
-                {projects.map((project) => (
-                    <div
-                        key={project.name}
-                        className="max-w-xl border-b pb-6 last:border-b-0"
-                    >
-                        <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-lg font-semibold underline"
-                        >
-                            {project.name}
-                        </a>
-
-                        <div className="mt-2 leading-relaxed">
-                            {project.description}
-                        </div>
-
-                        <div className="mt-2 flex flex-wrap text-sm">
-                            {project.technologies.map((tech, index) => (
-                                <span key={tech}>
-                                    {index > 0 && (
-                                        <span className="mx-2">,</span>
-                                    )}
-                                    {tech}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
+        <section className="block-section" id="projects">
+            <h2>Things I’ve built</h2>
+            <article className="project">
+                <h3><a href="https://github.com/KentoBaguetti/seigyo" target="_blank" rel="noopener noreferrer">Seigyo</a></h3>
+                <p>Terminal UI for agent orchestration.</p>
+            </article>
+            <article className="project">
+                <h3><a href="https://github.com/KentoBaguetti/chess-reviewer" target="_blank" rel="noopener noreferrer">Chess Reviewer</a></h3>
+                <p>Chess.com game reviewer + lessons.</p>
+            </article>
+            <article className="project">
+                <h3><a href="https://github.com/KentoBaguetti/Web-Crawler-GO" target="_blank" rel="noopener noreferrer">Go Web Crawler</a></h3>
+                <p>A web crawler that takes in an initial URL and an array of keywords, and searches for other links on the page with matching keywords. The crawler then searches matching links with BFS until certain end conditions are met.</p>
+            </article>
+        </section>
     );
 }
