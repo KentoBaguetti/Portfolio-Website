@@ -1,97 +1,59 @@
+import { useState } from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-
+import { LuMoon, LuSun } from 'react-icons/lu';
 import Experience from './Experience';
 import Projects from './Projects';
+import Footer from './Footer';
+
+function ThemeToggle() {
+    const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
+
+    function toggleTheme() {
+        const theme = dark ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        setDark(!dark);
+        try {
+            localStorage.setItem('portfolio-theme', theme);
+        } catch { /* The current page still supports switching themes. */ }
+    }
+
+    return (
+        <button className="theme icon-button" onClick={toggleTheme}
+            aria-label={dark ? 'Use light theme' : 'Use dark theme'}>
+            {dark ? <LuSun /> : <LuMoon />}
+        </button>
+    );
+}
 
 export default function Home() {
     return (
-        <div className="flex min-h-screen justify-center px-6 pt-28 pb-16">
-            <div className="w-full max-w-2xl text-left">
-                {/* Intro */}
-                <div>
-                    <div className="mb-6 flex items-center gap-4 text-2xl">
-                        <span className="font-semibold">Kentaro Barnes</span>
-
-                        <div className="ml-6 flex items-center gap-3">
-                            <a
-                                href="https://www.github.com/KentoBaguetti"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub"
-                            >
-                                <FaGithub size={24} />
-                            </a>
-
-                            <a
-                                href="https://www.linkedin.com/in/barneskentaro/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="LinkedIn"
-                            >
-                                <FaLinkedin size={24} />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="max-w-2xl leading-relaxed">
-                        I'm a third year computer science student at the
-                        University of British Columbia and an aspiring software
-                        engineer interested in learning how to make scalable and
-                        efficient systems.
-                    </div>
-
-                    <div className="mt-3 max-w-2xl leading-relaxed">
-                        I am an incoming SWE intern at Databricks
-                        and previously interned at Apple and Microsoft as well as various other
-                        startups, in fintech and automation. Open to summer 2027
-                        internships! Feel free to reach out!
-                    </div>
-                    <div className="mt-3 max-w-2xl leading-relaxed">
-                        Outside work, I enjoy reading about building systems and
-                        hacking together small projects. I also enjoy playing
-                        football, badminton, going snowboarding, taking photos,
-                        and cooking.
-                    </div>
-                </div>
-
-                {/* Education */}
-                <section className="mt-16">
-                    <h2 className="mb-3 text-2xl font-semibold">Education</h2>
-                    <div className="leading-relaxed">
-                        <div className="flex justify-between gap-6">
-                            <div>
-                                <div>University of British Columbia</div>
-                                <div>BSc. Computer Science</div>
-                            </div>
-                            <div className="shrink-0 text-right">
-                                <div>2024-2028</div>
-                                <div>Vancouver, CA</div>
-                            </div>
-                        </div>
+        <div className="page" id="top">
+            <header className="masthead">
+                <nav aria-label="Main">
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <ThemeToggle />
+                </nav>
+            </header>
+            <main>
+                <section className="intro" aria-labelledby="name">
+                    <h1 id="name">Hi, I’m Kentaro Barnes.</h1>
+                    <p>I’m a third-year computer science student at the University of British Columbia. I like building backend systems and figuring out what happens when a lot of things run at once.</p>
+                    <p>I’m joining <strong>Databricks</strong> this winter. Previously, I interned at <strong>Apple</strong> and <strong>Microsoft</strong>.</p>
+                    <p className="availability">Open to summer 2027 internships</p>
+                    <div className="contacts">
+                        <a href="https://github.com/KentoBaguetti" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                            <FaGithub aria-hidden />
+                        </a>
+                        <a href="https://www.linkedin.com/in/barneskentaro/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                            <FaLinkedin aria-hidden />
+                        </a>
                     </div>
                 </section>
-
-                {/* Experience */}
-                <section className="mt-16">
-                    <h2 className="mb-4 text-2xl font-semibold">Experience</h2>
-
-                    <Experience />
-                </section>
-
-                {/* Projects */}
-                <section className="mt-16">
-                    <h2 className="mb-4 text-2xl font-semibold">
-                        Some of my projects
-                    </h2>
-
-                    <Projects />
-                </section>
-
-                {/* Footer */}
-                <footer className="mt-20 border-t pt-5 text-center text-sm">
-                    © Kentaro Barnes
-                </footer>
-            </div>
+                <Experience />
+                <Projects />
+            </main>
+            <Footer />
         </div>
     );
 }
